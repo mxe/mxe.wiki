@@ -1,3 +1,4 @@
+<!----------------------------------------------------------------------------->
 ## `$(PKG)_BUILD` macro
 The `$(PKG)_BUILD` macro shall take 2 parameters that will be called with
 make(1)'s `$(call)` built-in function.
@@ -11,7 +12,12 @@ In the macro, the package shall be built and installed. There shall be 3 types
 of packages:
 
 1. The package is library-only, or with an "example program". In this case, the
-   "example program" shall not be essential to the The installation of the
+   "example program" shall not be essential to the use of the library, and the
+   building and installation of the example program should be disabled, if
+   possible.
+> Example: package `a52dec`
+
+The installation of the
 library that will be used for the target shall be under `$(PREFIX)/$(TARGET)`.
 The installation of programs that will be used on the host machine, if any,
 shall be installed under `$(PREFIX)/bin`; and if the program is
