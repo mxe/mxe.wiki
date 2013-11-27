@@ -1,4 +1,12 @@
-A sample package recipe is the following:
+## `$(PKG)_BUILD` macro
+The `$(PKG)_BUILD` macro shall take 2 parameters that will be called with make(1)'s `$(call)` built-in function.
+
+The first parameter, accessible with `$(1)`, shall be the working directory, or the root of the source tree.
+It shall also be `mxe/tmp-$(PKG)/$($(PKG)_SUBDIR)`.
+
+The second parameter, accessible with `$(2)`, shall be `src/$(PKG)-test`.
+
+## Sample Package Recipe
 
 ```make
 # mxe/src/samplepackage.mk
@@ -6,7 +14,8 @@ A sample package recipe is the following:
 # See index.html for further information.
 
 PKG             := samplepackage
-$(PKG)_IGNORE   :=
+# version 0.2 breaks compatibility of samplepackage2
+$(PKG)_IGNORE   := 0.2%
 $(PKG)_VERSION  := 0.1.0
 $(PKG)_CHECKSUM := da39a3ee5e6b4b0d3255bfef95601890afd80709
 $(PKG)_SUBDIR   := $(PKG)-$($(PKG)_VERSION)
