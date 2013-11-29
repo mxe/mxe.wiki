@@ -1,4 +1,17 @@
 <!----------------------------------------------------------------------------->
+A package recipe usually contain the following:
+
+| Variable                       | Description         |
+|:-------------------------------|:--------------------|
+| `PKG`                          | Name of the package
+| `$(PKG)_IGNORE`                |
+| `$(PKG)_VERSION`               |
+| `$(PKG)_CHECKSUM`              |
+| `$(PKG)_SUBDIR`                |
+| `$(PKG)_FILE`                  |
+| `$(PKG)_URL`
+| `$(PKG)_DEPS`
+
 ## `$(PKG)_BUILD` macro
 The `$(PKG)_BUILD` macro shall take 2 parameters that will be called with
 make(1)'s `$(call)` built-in function.
