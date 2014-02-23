@@ -1,4 +1,4 @@
-**Goals**
+# Goals
 - User-defined CFLAGS etc.
 - Threading, exception, and debug variants
 - Other toolchain features (i.e. libgomp)
