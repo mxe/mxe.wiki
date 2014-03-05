@@ -1,16 +1,18 @@
 <!----------------------------------------------------------------------------->
 A package recipe usually contain the following:
 
-| Variable                       | Description         |
-|:-------------------------------|:--------------------|
-| `PKG`                          | Name of the package
-| `$(PKG)_IGNORE`                | Versions of the package to be ignored by `$(PKG)_UPDATE`.
-| `$(PKG)_VERSION`               | Version of the package.
-| `$(PKG)_CHECKSUM`              | SHA-1 checksum of `$(PKG)_URL`
-| `$(PKG)_SUBDIR`                | The real root source tree inside `$(PKG)_URL`
-| `$(PKG)_FILE`                  | Name of the tarball or zip archive.
-| `$(PKG)_URL`                   | URL of the tarball or zip archive.
-| `$(PKG)_DEPS`                  | Dependencies of this package. Non-toolchain packages should always contain gcc.
+Variable          | Description
+------------------|--------------------
+`PKG`             | Name of the package.
+`$(PKG)_IGNORE`   | Versions of the package to be ignored by `$(PKG)_UPDATE`.
+`$(PKG)_VERSION`  | Version of the package.
+`$(PKG)_CHECKSUM` | SHA-1 checksum of `$(PKG)_URL`.
+`$(PKG)_SUBDIR`   | The real root source tree inside `$(PKG)_URL`.
+`$(PKG)_FILE`     | Name of the tarball or zip archive.
+`$(PKG)_URL`      | URL of the tarball or zip archive.
+`$(PKG)_DEPS`     | Dependencies of this package. Non-toolchain packages should always contain gcc.
+`$(PKG)_BUILD_<TARGET>` | Build recipe for `TARGET`.
+`$(PKG)_BUILD`    | The actual build recipe.
 
 ## `$(PKG)_BUILD` macro
 The `$(PKG)_BUILD` macro shall take 2 parameters that will be called with
