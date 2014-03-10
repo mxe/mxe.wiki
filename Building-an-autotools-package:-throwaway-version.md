@@ -29,22 +29,27 @@ unset `env | \
 ```
 export PATH=$MXE_DIR/usr/bin:$PATH
 export CGMINER_DIR=~/tmp/cgminer
+export INSTALL_PREFIX=$CGMINER_DIR/../usr/local
 rm -rf $CGMINER_DIR
 git clone --depth 1 --branch master https://github.com/ckolivas/cgminer.git $CGMINER_DIR
 cd $CGMINER_DIR && autoreconf -fi
 
 for tgt in $MXE_TARGETS; do \
-    rm -rf $CGMINER_DIR.$tgt && \
-    mkdir $CGMINER_DIR.$tgt && \
-    cd $CGMINER_DIR.$tgt && \
+    rm -rf $CGMINER_DIR.$tgt.build && \
+    mkdir $CGMINER_DIR.$tgt.build && \
+    cd $CGMINER_DIR.$tgt.build && \
     $CGMINER_DIR/configure \
+    --prefix=$INSTALL_PREFIX/$tgt \
     --host=$tgt \
+    `[[ $tgt =~ static ]] && echo --disable-shared` \
     --enable-avalon \
     CFLAGS="`$tgt-curl-config --cflags`" && \
-    make; \
+    make -j8 && \
+    make install; \
 done
 ```
-**Confirm the newly built executables**
+**Confirm the newly installed executables**
 ```
-file $CGMINER_DIR*/cgminer.exe | sed "s,$CGMINER_DIR\.,,"
+file $INSTALL_PREFIX/*/bin/* | sed "s,$INSTALL_PREFIX/,,"
+ls -lh $INSTALL_PREFIX/*/bin/* | sed "s,$INSTALL_PREFIX/,,"
 ```
