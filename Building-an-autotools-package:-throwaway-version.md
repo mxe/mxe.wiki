@@ -1,4 +1,4 @@
-Throwaway build to see how MXE works before setting up permanently
+Throwaway build to see how MXE works before setting up permanently.
 
 ### Fetch MXE
 ```
@@ -53,3 +53,6 @@ done
 file $INSTALL_PREFIX/*/bin/* | sed "s,$INSTALL_PREFIX/,,"
 ls -lh $INSTALL_PREFIX/*/bin/* | sed "s,$INSTALL_PREFIX/,,"
 ```
+You should now be able to copy the contents of `$INSTALL_PREFIX` to a windows machine and test the executables.
+
+MXE is not relocatable, so move the `pkg` directory from `$MXE_DIR` to the final installation path before deleting `$MXE_DIR`.
