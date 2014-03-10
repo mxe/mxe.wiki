@@ -13,7 +13,7 @@ make -C $MXE_DIR build-requirements
 ### Build cross compiler and required libraries
 ```
 export MXE_TARGETS='i686-pc-mingw32.static i686-pc-mingw32.shared'
-make -C $MXE_DIR MXE_TARGETS="$MXE_TARGETS" curl pthreads ncurses
+make -C $MXE_DIR MXE_TARGETS="$MXE_TARGETS" curl pthreads pdcurses
 ```
 ### [Read the docs while you wait](http://htmlpreview.github.io/?https://raw.github.com/mxe/mxe/master/index.html#tutorial)
 There is also a copy in `$MXE_DIR/index.html`
