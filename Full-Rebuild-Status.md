@@ -2,19 +2,7 @@
 
 ### i686-w64-mingw32.static
 
-Failing packages:
-
-Package    | Status | Ticket
------------|--------|-------
-pcl        | fixed unconfirmed | [#403]
-gst-plugins-base | fixed unconfirmed| [#406]
-
-Former failing packages:
-
-Package    | Status | Ticket
------------|--------|-------
-lapack     | fixed confirmed   | [#403]
-harfbuzz   | fixed confirmed   | [#403]
+All is well. Total build time: 9 hours 24 minutes.
 
 ## Tony's
 
