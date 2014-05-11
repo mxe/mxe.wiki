@@ -2,6 +2,7 @@
 
 ### i686-w64-mingw32.static
 
+10 May 2014:
 All is well. Total build time: 9 hours 24 minutes.
 
 ## Tony's
