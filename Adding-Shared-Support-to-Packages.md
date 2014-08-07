@@ -51,7 +51,7 @@ Sometimes, even when a package uses libtool only static is built. You will have 
 *** libtool will only create a static version of it.
 ```
 
-You will need to patch the package not to link to the offending libraries to fix this bug. If that is not possible, you will have to give up the attempt to convert the package to shared. For this particular package, see my fix here: [0656ed04] (it uses a `sed` command to explicitly filter out the bad libraries).
+You will need to patch the package not to link to the offending libraries to fix this bug. If that is not possible, you will have to give up the attempt to convert the package to shared. For this particular package, see my fix here: mxe/mxe@0656ed04 (it uses a `sed` command to explicitly filter out the bad libraries).
 
 ## Pre-commit checklist
 
