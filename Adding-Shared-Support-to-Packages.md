@@ -24,7 +24,7 @@ and you should be fine.
 
 ### Troubleshoot
 
-#### Static-only library
+#### Linking to Static-only library
 
 Sometimes, even when a package uses libtool only static is built. You will have to look at the log to see the problem. One common problem occurs when a library tries to link to a static-only library, such as libSDLmain, libSDL2main, and libmingw32. The log shows something like this (occurred when I was trying to add shared support to sdl2_gfx):
 
