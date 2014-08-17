@@ -24,9 +24,25 @@ and you should be fine.
 
 ### Troubleshoot
 
+These are some common problems with autotools and how to identify and fix them.
+
+#### Missing `-no-undefined`
+
+This problem usually causes **static libraries to be built even when shared is declared.**
+
+On Windows, libtool needs `-no-undefined` to be able to link shared DLLs. Many projects are already forcing `-no-undefined`, but some are not. If this is the problem, the log should show something like this (extracted from apr log):
+
+```
+libtool: link: warning: undefined symbols not allowed in i686-pc-mingw32.shared shared libraries
+```
+
+If this happens, simply add `LDFLAGS=-no-undefined` to the `make` command, and it should fix the problem. See commit [056f001](https://github.com/mxe/mxe/commit/056f00155f46b48f7fb07d463349e2d63ec5973c) for an example.
+
 #### Linking to Static-only library
 
-Sometimes, even when a package uses libtool only static is built. You will have to look at the log to see the problem. One common problem occurs when a library tries to link to a static-only library, such as libSDLmain, libSDL2main, and libmingw32. The log shows something like this (occurred when I was trying to add shared support to sdl2_gfx):
+This problem usually causes **static libraries to be built even when shared is declared.**
+
+Another common problem occurs when a library tries to link to a static-only library, such as libSDLmain, libSDL2main, and libmingw32. The log shows something like this (occurred when I was trying to add shared support to sdl2_gfx):
 
 ```
 *** Warning: This system can not link to static lib archive /home/timothy_gu/mxe/usr/i686-w64-mingw32.shared/lib/libSDL2main.la.
