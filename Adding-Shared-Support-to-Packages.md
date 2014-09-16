@@ -67,7 +67,7 @@ Another common problem occurs when a library tries to link to a static-only libr
 *** libtool will only create a static version of it.
 ```
 
-You will need to patch the package not to link to the offending libraries to fix this bug. If that is not possible, you will have to give up the attempt to convert the package to shared. For this particular package, see my fix here: [0656ed0](https://github.com/mxe/mxe/commit/0656ed047ae78e9d7a190a423d52c104990727b3) (it uses a `sed` command to explicitly filter out the bad libraries).
+You will need to patch the package not to link to the offending libraries to fix this bug. If that is not possible, you will have to give up the attempt to convert the package to shared. For this particular package, see my fix here: [0656ed0](https://github.com/mxe/mxe/commit/0656ed047ae78e9d7a190a423d52c104990727b3) and [b4f2887](https://github.com/mxe/mxe/commit/b4f2887860ee2197e211d2edab0c16d01387ffc7) (it uses a `sed` command to explicitly filter out the bad libraries).
 
 ## Pre-commit checklist
 
