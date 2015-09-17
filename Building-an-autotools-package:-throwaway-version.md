@@ -6,10 +6,6 @@ export MXE_DIR=~/tmp/mxe
 rm -rf $MXE_DIR
 git clone --depth 1 --branch master https://github.com/mxe/mxe.git $MXE_DIR
 ```
-**Optional** build set of native tools that sometimes have version issues (i.e. autotools)
-```
-make -C $MXE_DIR build-requirements
-```
 ### Build cross compiler and required libraries
 ```
 export MXE_TARGETS='i686-pc-mingw32.static i686-pc-mingw32.shared'
