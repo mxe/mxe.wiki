@@ -106,7 +106,8 @@ endef
 
 ```make
 #overrides.mk
-bar_PKG_CONFIGURE_OPTS := --disable-foo
+bar_CONFIGURE_OPTS := --disable-foo
+baz_CMAKE_OPTS     := -DFOO_FEATURE=OFF
 ```
 
 ## Related tickets:
