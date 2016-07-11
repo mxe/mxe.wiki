@@ -20,6 +20,7 @@ Customisation files read in following order:
     - targets
     - jobs and max-load
     - read before any pkg rules
+    - defaults to `~/.mxe/settings.mk`?
 3. `src/*.mk`
 4. `MXE_PLUGIN_DIRS*`
     - read after all standard rules
