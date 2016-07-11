@@ -36,7 +36,7 @@ env -i $(MXE_ENV) $(USR_ENV) $(PKG_ENV) \
 
 ```make
 define $(PKG)_CONFIGURE # autotools
-    cd '$(BUILD_DIR)' && '$(SRC_DIR)/configure' \
+    cd '$(BUILD_DIR)' && '$(SOURCE_DIR)/configure' \
         $(MXE_CONFIGURE_OPTS) \
         --enable-foo \
         --disable-bar \
