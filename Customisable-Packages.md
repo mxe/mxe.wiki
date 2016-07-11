@@ -10,6 +10,26 @@ This is a "blueprint" of customisable packages feature in MXE. Suggestions and i
 - Selection of alternate implementations (i.e. jpeg/libjpeg-turbo or lua/luajit)
 
 ### Outline
+
+Customisation files read in following order:
+
+1. `settings.mk` - deprecated (doesn't persist across checkouts and not useful for automated builds)
+2. `MXE_SETTINGS_FILE`
+    - installation prefix, log, pkg, and tmp dirs
+    - plugin dirs
+    - targets
+    - jobs and max-load
+    - read before any pkg rules
+3. `src/*.mk`
+4. `MXE_PLUGIN_DIRS*`
+    - read after all standard rules
+    - lexically sorted list of directory sets to include:
+
+```
+MXE_PLUGIN_DIRS_01='path/to/foo path/to/bar /path/to/baz' MXE_PLUGIN_DIRS_02=path/to/final/overrides
+```
+
+
 #### Makefile
 
  - use `env -i` for pristine environment
