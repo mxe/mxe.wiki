@@ -6,7 +6,7 @@ Variable          | Description
 `PKG`             | Name of the package.
 `$(PKG)_IGNORE`   | Versions of the package to be ignored by `$(PKG)_UPDATE`.
 `$(PKG)_VERSION`  | Version of the package.
-`$(PKG)_CHECKSUM` | SHA-1 checksum of `$(PKG)_URL`.
+`$(PKG)_CHECKSUM` | SHA256 checksum of `$(PKG)_URL`.
 `$(PKG)_SUBDIR`   | The real root source tree inside `$(PKG)_URL`.
 `$(PKG)_FILE`     | Name of the tarball or zip archive.
 `$(PKG)_URL`      | URL of the tarball or zip archive.
