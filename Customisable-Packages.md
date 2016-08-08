@@ -55,6 +55,7 @@ env -i $(MXE_ENV) $(USR_ENV) $(PKG_ENV) \
  - `MXE_MFLAGS`: standard disable docs, bins etc (possibly also  `-l` or `--max-load` option)
  - `PKG_MFLAGS`: package-specific overrides (unlikely to be used)
 
+##### Rule examples
 ```make
 define $(PKG)_CONFIGURE # autotools
     cd '$(BUILD_DIR)' && '$(SOURCE_DIR)/configure' \
