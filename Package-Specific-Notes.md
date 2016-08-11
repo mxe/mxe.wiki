@@ -4,7 +4,8 @@ Some temporary workarounds until proper fixes or support for features are implem
 
 ### Qt5
 #### Debug Builds
-> `qtbase_CONFIGURE_OPTS=[-release | -debug-and-release | -debug]`
+Creates *d suffixed libs and pkg-config files.
+> `qtbase_CONFIGURE_OPTS=[-debug-and-release | -debug]`
 
 #### Toolchains with C++11 features (i.e. `*-w64-mingw32.static.posix`)
 There are open issues with some packages that have their own `pthreads` implementations
