@@ -1,4 +1,6 @@
-Some temporary workarounds until proper fixes or support for features are implemented. Add these to existing `make` invocations or place them in `settings.mk` (removing quotes and adding newlines as appropriate)
+Some temporary workarounds until proper fixes or support for features are implemented. Add these to existing `make` invocations or place them in `settings.mk` (removing quotes and adding newlines as appropriate).
+
+**N.B.** disabling builds with `foo_BUILD=` only works from the command line
 
 ### Qt5
 #### Debug Builds
