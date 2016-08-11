@@ -1,11 +1,13 @@
 ### Qt5
-Debug Builds
+#### Debug Builds
 > `qtbase_CONFIGURE_OPTS=[-release | -debug-and-release | -debug]`
 
-Toolchains with C++11 features (i.e. `*-w64-mingw32.static.posix`)
+#### Toolchains with C++11 features (i.e. `*-w64-mingw32.static.posix`)
+There are open issues with some drivers drivers that have their own `pthreads` implementations
 > `qtbase_CONFIGURE_OPTS='-no-sql-psql -no-sql-mysql'`
 
-Windows XP Support
+#### Windows XP Support
+MySQL no longer supports WinXP
 > `qtbase_CONFIGURE_OPTS='-no-sql-mysql'`
 
 ### Win32 Secure API
