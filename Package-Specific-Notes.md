@@ -1,4 +1,4 @@
-Some temporary workarounds until proper fixes or support for features are implemented. Add these to existing `make` invocations or place them in `settings.mk` (removing quotes)
+Some temporary workarounds until proper fixes or support for features are implemented. Add these to existing `make` invocations or place them in `settings.mk` (removing quotes and adding newlines as appropriate)
 
 ### Qt5
 #### Debug Builds
