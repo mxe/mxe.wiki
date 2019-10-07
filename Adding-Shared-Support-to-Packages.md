@@ -77,7 +77,7 @@ Before you commit the changes, always use these steps to check if the conversion
 2. Make sure static build only has static libraries.
    E.g. correct build:
 
-   ```
+```
 timothy_gu@ubuntu-lenovo:~/mxe/usr$ find -name *libwebp*
 ./i686-w64-mingw32.static/lib/libwebpdemux.la
 ./i686-w64-mingw32.static/lib/libwebpdecoder.la
@@ -92,10 +92,10 @@ timothy_gu@ubuntu-lenovo:~/mxe/usr$ find -name *libwebp*
 ./i686-w64-mingw32.static/lib/libwebpdemux.a    <--- static
 ./i686-w64-mingw32.static/lib/libwebp.la
 ./i686-w64-mingw32.static/installed/libwebp
-   ```
+```
 
    Wrong build:
-   ```
+```
 timothy_gu@ubuntu-lenovo:~/mxe/usr$ find -name *libwebp*
 ./i686-w64-mingw32.static/bin/libwebp-5.dll        <--- shared, WRONG
 ./i686-w64-mingw32.static/bin/libwebpdecoder-1.dll <--- shared, WRONG
@@ -118,13 +118,13 @@ timothy_gu@ubuntu-lenovo:~/mxe/usr$ find -name *libwebp*
 ./i686-w64-mingw32.static/lib/libwebpdemux.dll.a    <--- shared import lib, WRONG
 ./i686-w64-mingw32.static/lib/libwebp.la
 ./i686-w64-mingw32.static/installed/libwebp
-   ```
+```
 
 3. Make sure an import library (`.dll.a`) is built and installed to `lib/` in shared mode:
 
    E.g. correct build:
 
-   ```
+```
 timothy_gu@ubuntu-lenovo:~/mxe/usr$ find -name *libwebp*
 ./i686-pc-mingw32.shared/lib/libwebpdemux.la
 ./i686-pc-mingw32.shared/lib/libwebpmux.dll.a      <--- import lib
@@ -143,11 +143,11 @@ timothy_gu@ubuntu-lenovo:~/mxe/usr$ find -name *libwebp*
 ./i686-pc-mingw32.shared/bin/libwebpdemux-1.dll
 ./i686-pc-mingw32.shared/bin/libwebp-5.dll
 ./i686-pc-mingw32.shared/bin/libwebpdecoder-1.dll
-   ```
+```
 
    Wrong build:
 
-   ```
+```
 timothy_gu@ubuntu-lenovo:~/mxe/usr$ find -name *libwebp*
 ./i686-pc-mingw32.shared/lib/libwebpdemux.la
 ./i686-pc-mingw32.shared/lib/libwebpdecoder.la
@@ -162,13 +162,13 @@ timothy_gu@ubuntu-lenovo:~/mxe/usr$ find -name *libwebp*
 ./i686-pc-mingw32.shared/bin/libwebpdemux-1.dll   <--- only dll is there, no .dll.a in lib/
 ./i686-pc-mingw32.shared/bin/libwebp-5.dll        <--- only dll is there, no .dll.a in lib/
 ./i686-pc-mingw32.shared/bin/libwebpdecoder-1.dll <--- only dll is there, no .dll.a in lib/
-   ```
+```
 
 4. In share mode, check the dll's are installed to the standard directory (usr/TARGET/bin), and not lib/.
 
    E.g. correct build:
 
-   ```
+```
 timothy_gu@ubuntu-lenovo:~/mxe/usr$ find -name *libwebp*
 ./i686-pc-mingw32.shared/lib/libwebpdemux.la
 ./i686-pc-mingw32.shared/lib/libwebpmux.dll.a      <--- import lib
@@ -187,11 +187,11 @@ timothy_gu@ubuntu-lenovo:~/mxe/usr$ find -name *libwebp*
 ./i686-pc-mingw32.shared/bin/libwebpdemux-1.dll    <--- DLL in bin/
 ./i686-pc-mingw32.shared/bin/libwebp-5.dll         <--- DLL in bin/
 ./i686-pc-mingw32.shared/bin/libwebpdecoder-1.dll  <--- DLL in bin/
-   ```
+```
 
    Wrong build:
 
-   ```
+```
 timothy_gu@ubuntu-lenovo:~/mxe/usr$ find -name *libwebp*
 ./i686-pc-mingw32.shared/lib/libwebpdemux.la
 ./i686-pc-mingw32.shared/lib/libwebpmux.dll.a      <--- import lib
@@ -210,4 +210,4 @@ timothy_gu@ubuntu-lenovo:~/mxe/usr$ find -name *libwebp*
 ./i686-pc-mingw32.shared/lib/libwebp.la
 ./i686-pc-mingw32.shared/lib/libwebp-1.dll         <--- DLL in lib/, WRONG
 ./i686-pc-mingw32.shared/installed/libwebp
-   ```
+```
