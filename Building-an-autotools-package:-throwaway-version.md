@@ -8,7 +8,7 @@ git clone --depth 1 --branch master https://github.com/mxe/mxe.git $MXE_DIR
 ```
 ### Build cross compiler and required libraries
 ```
-export MXE_TARGETS='i686-pc-mingw32.static i686-pc-mingw32.shared'
+export MXE_TARGETS='i686-w64-mingw32.static i686-w64-mingw32.static'
 make -C $MXE_DIR MXE_TARGETS="$MXE_TARGETS" curl pthreads pdcurses
 ```
 ### [Read the docs while you wait](http://htmlpreview.github.io/?https://raw.github.com/mxe/mxe/master/index.html#tutorial)
