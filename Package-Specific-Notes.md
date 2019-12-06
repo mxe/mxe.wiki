@@ -11,5 +11,3 @@ Creates *d suffixed libs and pkg-config files.
 MySQL no longer supports WinXP (uses features not present in `msvcrt`)
 > `qtbase_CONFIGURE_OPTS=-no-sql-mysql`
 
-### Win32 Secure API
-> `mingw-w64-headers_CONFIGURE_OPTS=--enable-secure-api`
